@@ -89,13 +89,13 @@ dns:
   # 3. 国内域名分流策略（仅国内/直连相关域名走国内加密 DoH）
   nameserver-policy:
     "geosite:cn":
-    - https://223.5.5.5/dns-query
-    - https://dot.pub/dns-query
-    "rule-set:appleflow-siri-direct,fakeipfilter_cn,steamcn_domain,private_domain,applecn_domain,WeChat,Douyin,cn_domain,CN":
-    - https://223.5.5.5/dns-query
-    - https://dot.pub/dns-query
+      - https://223.5.5.5/dns-query
+      - https://1.12.12.12/dns-query
+    "rule-set:appleflow-siri-direct,fakeipfilter_cn,steamcn_domain,private_domain,applecn_domain,WeChat,Douyin,Game_CN,cn_domain,CN":
+      - https://223.5.5.5/dns-query
+      - https://1.12.12.12/dns-query
     "+.googleapis.cn,+.xn--ngstr-lra8j.com,rule-set:fakeipfilter_!cn,Global":
-    - https://1.1.1.1/dns-query#✈️ 节点选择&disable-qtype-65=true
+      - https://1.1.1.1/dns-query#✈️ 节点选择&disable-qtype-65=true
   # 4. 代理节点域名专用 DNS
   proxy-server-nameserver:
     - tls://1.1.1.1
