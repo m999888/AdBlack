@@ -91,10 +91,10 @@ dns:
     "geosite:cn":
       - https://223.5.5.5/dns-query
       - https://223.6.6.6/dns-query
-    "rule-set:appleflow-siri-direct, fakeipfilter_cn, steamcn_domain, private_domain, applecn_domain, WeChat, Douyin, CN":
+    "rule-set:appleflow-siri-direct,fakeipfilter_cn,steamcn_domain,private_domain,applecn_domain,WeChat,Douyin,CN":
       - https://223.5.5.5/dns-query
       - https://223.6.6.6/dns-query
-    "+.googleapis.cn, +.xn--ngstr-lra8j.com,rule-set:fakeipfilter_!cn, Global":
+    "+.googleapis.cn,+.xn--ngstr-lra8j.com,rule-set:fakeipfilter_!cn,Global":
     - https://1.1.1.1/dns-query#✈️ 节点选择&disable-qtype-65=true
   # 4. 代理节点域名专用 DNS
   proxy-server-nameserver:
@@ -183,16 +183,15 @@ dns:
 # =========================================================
 rules:
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
-  - DOMAIN-SUFFIX,googleapis.cn,🟢 Google服务
-  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,🟢 Google服务
+  - RULE-SET,GoogleVoice,📱 GoogleVoice
+  - RULE-SET,AI_Services,👽 AI Services
   - RULE-SET,appleflow-siri-direct,DIRECT
   - RULE-SET,appleflow-pcc,👽 AI Services
   - RULE-SET,appleflow-ai-ext,👽 AI Services
   - RULE-SET,Apple-APNs-Direct,DIRECT
   - DOMAIN-SUFFIX,cleanip.io,🌍 全球服务
-  - RULE-SET,Lan,🇨🇳 DIRECT
-  - RULE-SET,GoogleVoice,📱 GoogleVoice
-  - RULE-SET,AI_Services,👽 AI Services
+  - RULE-SET,private_domain,DIRECT
+  - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,IOS_OTA-PKI,🚫 广告拦截
   - RULE-SET,rejectAd,🚫 广告拦截
   - RULE-SET,Adblock4limbo,🚫 广告拦截
@@ -251,7 +250,7 @@ rule-anchor:
 # ---------------------------------------------------------
 rule-providers:
   AI_Services: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ai.list"}
-  cn_ip: {<<: *ip, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs"}
+
   cn!_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-!cn.mrs"}
   cn_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/cn.mrs"}
   steamcn_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam@cn.mrs"}
@@ -262,7 +261,9 @@ rule-providers:
   applecn_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple@cn.mrs"}
   adrules: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/adrules.list"}
 
-
+  cn_ip: {<<: *ip, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs"}
+  private_ip: {<<: *ip, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs"}
+  
   GoogleVoice:
     type: http
     behavior: classical
@@ -504,7 +505,7 @@ proxy-groups:
   - {name: 💰 加密货币, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/wallet.png", proxies: [🇨🇳 DIRECT, ✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🚀 手动切换]}
   - {name: 🐟 漏网之鱼, type: select, proxies: [✈️ 节点选择]}
   - {name: 🌍 全球服务, type: select, proxies: [✈️ 节点选择, ⚙️ 自动策略, 🇭🇰 香港节点, 🇨🇳 台湾节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇰🇷 韩国节点]}
-  - {name: 🎮 Game, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/steam.png", proxies: [🎮 游戏节点, 🇨🇳 DIRECT]}
+  - {name: 🎮 Game, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/steam.png", proxies: [🚀 手动切换, 🎮 游戏节点, 🇨🇳 DIRECT]}
   - {name: 🎮 游戏节点, type: select, include-all: true, filter: "(IPLC|IEPL|专线)"}
   - {name: 🎬 TikTok, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/douyin.png", proxies: [🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 📱 三星服务, type: select, proxies: [🇨🇳 DIRECT, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
