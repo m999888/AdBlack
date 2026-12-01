@@ -237,18 +237,18 @@ rules:
 # ---------------------------------------------------------
 # 1. 锚点定义（必须放在 rule-providers 之前）
 rule-anchor:
-  P: &P {type: http, interval: 0, health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 300}, exclude-filter: "官网|剩余|流量|套餐|订阅|直连|到期时间|GB|Expire Date|Traffic|ExpireDate", proxy: 直连}
+  #P: &P {type: http, interval: 0, health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 300}, exclude-filter: "官网|剩余|流量|套餐|订阅|直连|到期时间|GB|Expire Date|Traffic|ExpireDate", proxy: 直连}
 
   # 规则集
   ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
   domain: &domain {type: http, interval: 86400, behavior: domain, format: mrs}
   domain_text: &domain_text {type: http, interval: 86400, behavior: domain, format: text}
 
-proxy-providers:
-  HH: {<<: *P, url: "订阅URL"}
+#proxy-providers:
+#  HH: {<<: *P, url: "订阅URL"}
 
-proxies:
-  - {name: 直连, type: direct, udp: true}
+#proxies:
+#  - {name: 直连, type: direct, udp: true}
 # ---------------------------------------------------------
 rule-providers:
   AI_Services: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ai.list"}
