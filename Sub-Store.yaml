@@ -102,7 +102,7 @@ dns:
     - tls://9.9.9.9
   # 5. Fake-IP 黑名单过滤（命中的域名跳过 Fake-IP，直接走真实 DNS 解析）
   fallback:
-    - https://1.1.1.1/dns-query#✈️ 节点选择
+    - https://1.1.1.1/dns-query#✈️ 节点选择&disable-qtype-65=true
   fallback-filter:
     geoip: true
     geoip-code: CN
@@ -178,8 +178,6 @@ dns:
     - '+.xboxlive.com'
     - '+.googleapis.cn'
     - '+.xn--ngstr-lra8j.com'
-profile:
-  store-selected: true
 # =========================================================
 # 规则匹配（自上而下匹配，最顶部具有最高优先级）
 # =========================================================
@@ -528,4 +526,4 @@ proxy-groups:
   - {name: ⚡️其它节点, type: url-test, include-all: true, filter: "^((?!(网易|港|台|日|新|美|韩|HK|TW|KR|JP|US|SG)).)*$", url: "https://www.gstatic.com/generate_204", interval: 600, tolerance: 10}
   - {name: ⚡️其它节点（手选）, type: select, include-all: true, filter: "^((?!(网易|港|台|日|新|美|韩|HK|TW|KR|JP|US|SG)).)*$"}
   - {name: 🔯 故障转移, type: fallback, include-all: true, filter: "(?i)SG|新|新加坡|日|JP|HK|香港|台|TW", url: "https://www.gstatic.com/generate_204", interval: 300}
-  - {name: 🔮 负载均衡, type: load-balance, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/failover.png", include-all: true, url: "https://www.gstatic.com/generate_204", interval: 600, tolerance: 10, strategy: consistent-hashing}
+  - {name: 🔮 负载均衡, type: load-balance, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/failover.png", include-all: true, url: "https://www.gstatic.com/generate_204", interval: 600, tolerance: 10, strategy: consistent-hashing} 
