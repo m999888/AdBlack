@@ -88,13 +88,13 @@ dns:
     - https://9.9.9.9/dns-query#✈️ 节点选择&disable-qtype-65=true
   # 3. 国内域名分流策略（仅国内/直连相关域名走国内加密 DoH）
   nameserver-policy:
-    "geosite:cn,private":
+    "geosite:cn":
       - https://223.5.5.5/dns-query
       - https://223.6.6.6/dns-query
-    "rule-set:appleflow-siri-direct,fakeipfilter_cn,steamcn_domain,private_domain,applecn_domain":
+    "rule-set:appleflow-siri-direct, fakeipfilter_cn, steamcn_domain, private_domain, applecn_domain, WeChat, Douyin, CN,":
       - https://223.5.5.5/dns-query
       - https://223.6.6.6/dns-query
-    "+.googleapis.cn,+.xn--ngstr-lra8j.com,rule-set:fakeipfilter_!cn":
+    "+.googleapis.cn, +.xn--ngstr-lra8j.com,rule-set:fakeipfilter_!cn, Global":
     - https://1.1.1.1/dns-query#✈️ 节点选择&disable-qtype-65=true
   # 4. 代理节点域名专用 DNS
   proxy-server-nameserver:
@@ -198,6 +198,7 @@ rules:
   - RULE-SET,IOS_OTA-PKI,🚫 广告拦截
   - RULE-SET,rejectAd,🚫 广告拦截
   - RULE-SET,Adblock4limbo,🚫 广告拦截
+  - RULE-SET,adrules,🛡️ 隐私防护
   - RULE-SET,Privacy,🛡️ 隐私防护
   - RULE-SET,Hijacking,🛡️ 隐私防护
   - RULE-SET,Apple_Proxy,🍏 Apple服务
@@ -261,6 +262,7 @@ rule-providers:
   fakeipfilter_!cn: {<<: *domain_text, url: "https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-!cn.list"}
   private_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs"}
   applecn_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple@cn.mrs"}
+  adrules: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/adrules.list"}
 
 
   GoogleVoice:
@@ -454,12 +456,6 @@ rule-providers:
     behavior: classical
     url: https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/rejectAd.list.yaml
     path: ./rules/rejectAd.yaml
-    interval: 86400
-  Lan:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Lan_classical_24817c9e646b9514.yaml
-    path: ./rules/Lan.yaml
     interval: 86400
 
   appleflow-siri-direct:
