@@ -198,7 +198,6 @@ rules:
   - RULE-SET,rejectAd,🚫 广告拦截
   - RULE-SET,Adblock4limbo,🚫 广告拦截
   - RULE-SET,adrules,🛡️ 隐私防护
-  - RULE-SET,Privacy,🛡️ 隐私防护
   - RULE-SET,Hijacking,🛡️ 隐私防护
   - RULE-SET,Apple_Proxy,🍏 Apple服务
   - RULE-SET,Apple_Direct,🇨🇳 DIRECT
