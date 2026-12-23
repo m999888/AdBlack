@@ -187,7 +187,6 @@ dns:
 # =========================================================
 rules:
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
-
   - DOMAIN,lens.l.google.com,📱 GoogleVoice
   - RULE-SET,Meta-AI,🌐 Facebook
   - RULE-SET,AI_Services,👽 AI Services
