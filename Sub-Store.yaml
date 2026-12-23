@@ -183,7 +183,8 @@ dns:
 # =========================================================
 rules:
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
-  - RULE-SET,GoogleVoice,📱 GoogleVoice
+
+  - DOMAIN,lens.l.google.com,📱 GoogleVoice
   - RULE-SET,Meta-AI,🌐 Facebook
   - RULE-SET,AI_Services,👽 AI Services
   - RULE-SET,appleflow-siri-direct,DIRECT
@@ -213,10 +214,8 @@ rules:
   - RULE-SET,Instagram,📘 Instagram
   - RULE-SET,PayPal,📘 PayPal
   - RULE-SET,GoogleFCM,📢 谷歌FCM
-  - RULE-SET,GitHub,🌐 Microsoft服务
   - RULE-SET,Microsoft,🌐 Microsoft服务
   - RULE-SET,Crypto,💰 加密货币
-  - RULE-SET,YouTubeMusic,🎬 YouTube服务
   - RULE-SET,YouTube,🎬 YouTube服务
   - RULE-SET,Twitter,🌐 X
   - RULE-SET,WeChat,🇨🇳 微信
@@ -251,195 +250,81 @@ rule-anchor:
 # ---------------------------------------------------------
 rule-providers:
   Meta-AI: {<<: *domain_text, url: "https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/meta-AI.list"}
+  
   AI_Services: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ai.list"}
   
   cn!_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-!cn.mrs"}
+  
   cn_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/cn.mrs"}
+  
   steamcn_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam@cn.mrs"}
+  
   steam_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs"}
+  
   fakeipfilter_cn: {<<: *domain_text, url: "https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-cn.list"}
+  
   fakeipfilter_!cn: {<<: *domain_text, url: "https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-!cn.list"}
+  
   private_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs"}
+  
   applecn_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple@cn.mrs"}
+  
   adrules: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/adrules.list"}
 
   cn_ip: {<<: *ip, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs"}
-  private_ip: {<<: *ip, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs"}
   
-  GoogleVoice:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/GoogleVoice_classical_5939bf00c0227fdc.yaml
-    path: ./rules/GoogleVoice.yaml
-    interval: 86400
-  Crypto:
-    type: http
-    behavior: classical
-    url: https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/Crypto.yaml
-    path: ./rules/Crypto.yaml
-    interval: 86400
-  Apple_Proxy:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/AppleProxy_classical_5426fdc73399c31b.yaml
-    path: ./rules/AppleProxy.yaml
-    interval: 86400
-  Apple_Direct:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Apple_classical_0fa29647e779e764.yaml
-    path: ./rules/AppleDirect.yaml
-    interval: 86400
-  Privacy:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Privacy_classical_9f1f2f25eb233756.yaml
-    path: ./rules/Privacy.yaml
-    interval: 86400
-  Hijacking:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Hijacking_classical_7fab12900e7b18d2.yaml
-    path: ./rules/Hijacking.yaml
-    interval: 86400
-  Spotify:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Spotify_classical_822ce41d873a2ee4.yaml
-    path: ./rules/Spotify.yaml
-    interval: 86400
-  Telegram:
-    type: http
-    behavior: classical
-    url: https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/Telegram.yaml
-    path: ./rules/Telegram.yaml
-    interval: 86400
-  Samsung:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Samsung_classical_eec503338f8ef014.yaml
-    path: ./rules/Samsung.yaml
-    interval: 86400
-  Netflix:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Netflix_classical_c2f68b0a92395ef4.yaml
-    path: ./rules/Netflix.yaml
-    interval: 86400
-  Whatsapp:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Whatsapp_classical_cd2dafda3f58a9b4.yaml
-    path: ./rules/Whatsapp.yaml
-    interval: 86400
-  Instagram:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Instagram_classical_8f2bea3580d2acf2.yaml
-    path: ./rules/Instagram.yaml
-    interval: 86400
-  PayPal:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/PayPal_classical_3d035a8c84b7c305.yaml
-    path: ./rules/PayPal.yaml
-    interval: 86400
-  GoogleFCM:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/GoogleFCM_classical_781159f701cc3dbb.yaml
-    path: ./rules/GoogleFCM.yaml
-    interval: 86400
-  GitHub:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/GitHub_classical_66f5a463ca33f147.yaml
-    path: ./rules/GitHub.yaml
-    interval: 86400
-  Microsoft:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Microsoft_classical_e67099aa280f921f.yaml
-    path: ./rules/Microsoft.yaml
-    interval: 86400
-  YouTubeMusic:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/YouTubeMusic_classical_40446f6e1acd3a36.yaml
-    path: ./rules/YouTubeMusic.yaml
-    interval: 86400
-  YouTube:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/YouTube_classical_59b6d0fe3b15c19e.yaml
-    path: ./rules/YouTube.yaml
-    interval: 86400
-  Twitter:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Twitter_classical_d405159ccf6c8682.yaml
-    path: ./rules/Twitter.yaml
-    interval: 86400
-  WeChat:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/WeChat_classical_b33d1fc8be9d6b0b.yaml
-    path: ./rules/WeChat.yaml
-    interval: 86400
-  Douyin:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/DouYin_classical_2177efdc2538936b.yaml
-    path: ./rules/Douyin.yaml
-    interval: 86400
-  TikTok:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/TikTok_classical_c510421d706b99d3.yaml
-    path: ./rules/TikTok.yaml
-    interval: 86400
-  Google:
-    type: http
-    behavior: classical
-    url: https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/Google.yaml
-    path: ./rules/Google.yaml
-    interval: 86400
-  Facebook:
-    type: http
-    behavior: classical
-    url: https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/Facebook.yaml
-    path: ./rules/Facebook.yaml
-    interval: 86400
-  CN_IPs:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/ChinaIPs_classical_ef098f9be13f0809.yaml
-    path: ./rules/CN_IPs.yaml
-    interval: 86400
-  CN:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/China_classical_488d107c687bae96.yaml
-    path: ./rules/CN.yaml
-    interval: 86400
-  Global:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/Global_classical_84d7c926159da35f.yaml
-    path: ./rules/Global.yaml
-    interval: 86400
-  Game_CN:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/ChinaGame_classical_1f74479d4a303e01.yaml
-    path: ./rules/Game_CN.yaml
-    interval: 86400
-  Game:
-    type: http
-    behavior: classical
-    url: https://magicrule.pages.dev/data/_shared/artifacts/GlobalGame_classical_f8d067b0c35d9641.yaml
-    path: ./rules/Game.yaml
-    interval: 86400
+  private_ip: {<<: *ip, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs"}
+
+  Crypto: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/crypto.list"}
+  
+  Apple_Proxy: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TestFlight/TestFlight.list"}
+
+  Apple_Direct: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/apple.list"}
+
+  Hijacking: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/httpdns.list"}
+
+  Spotify: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/spotify.list"}
+
+  Telegram: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/telegram.list"}
+
+  Samsung: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Samsung/Samsung.list"}
+
+  Netflix: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/netflix.list"}
+
+  Whatsapp: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Whatsapp/Whatsapp.list"}
+
+  Instagram: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Instagram/Instagram.list"}
+    
+  PayPal: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/paypal.list"}
+    
+  GoogleFCM: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/googlefcm.list"}
+
+  Microsoft: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/microsoft.list"}
+ 
+  YouTube: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/youtube.list"}
+
+  Twitter: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Twitter/Twitter.list"}
+
+  WeChat: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/WeChat/WeChat.list"}
+    
+  Douyin: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/douyin.list"}
+
+  TikTok: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/tiktok.list"}
+
+  Google: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/google.list"}
+
+  Facebook: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Facebook/Facebook.list"}
+
+  CN_IPs: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/cncidr.list"}
+
+  CN: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/cn.list"}
+
+  Global: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/proxy.list"}
+
+  Game_CN: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/games-cn.list"}
+
+  Game: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/games.list"}
+
   Adblock4limbo:
     type: http
     behavior: classical
@@ -493,8 +378,8 @@ proxy-groups:
   - {name: 🎵 Spotify, type: select, proxies: [🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点, ✈️ 节点选择, 🇨🇳 DIRECT]}
   - {name: 📱 电报消息, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/telegram.png", proxies: [✈️ 节点选择, ⚙️ 自动策略, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 👽 AI Services, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/ai.png", proxies: [👽 AI节点, 👽 AI其它节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点]}
-  - {name: 👽 AI节点, type: url-test, include-all: true, filter: "(IEPL 1.7|SG|JP|TW)", url: "https://www.gstatic.com/generate_204", interval: 300, tolerance: 10}
-  - {name: 👽 AI其它节点, type: url-test, include-all: true, filter: "(SG|TW|JP)", url: "https://www.gstatic.com/generate_204", interval: 300, tolerance: 10} 
+  - {name: 👽 AI节点, type: url-test, include-all: true, filter: "(US|JP|TW)", url: "https://www.gstatic.com/generate_204", interval: 300, tolerance: 10}
+  - {name: 👽 AI其它节点, type: url-test, include-all: true, filter: "(TW|US|DE)", url: "https://www.gstatic.com/generate_204", interval: 300, tolerance: 10} 
   - {name: 🎬 YouTube服务, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/youtube.png", proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 🟢 Google服务, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/google.png", proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 🌐 Microsoft服务, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/microsoft.png", proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇨🇳 DIRECT]}
