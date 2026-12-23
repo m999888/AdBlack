@@ -250,7 +250,7 @@ rule-anchor:
 rule-providers:
   Meta-AI: {<<: *domain_text, url: "https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/meta-AI.list"}
   
-  AI_Services: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ai.list"}
+  AI_Services: {<<: *domain, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/ai.mrs"}
   
   cn!_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-!cn.mrs"}
   
@@ -274,43 +274,43 @@ rule-providers:
   
   private_ip: {<<: *ip, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs"}
 
-  Crypto: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/crypto.list"}
+  Crypto: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/crypto.mrs"}
   
   Apple_Proxy: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TestFlight/TestFlight.list"}
 
-  Apple_Direct: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/apple.list"}
+  Apple_Direct: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/apple.mrs"}
 
-  Hijacking: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/httpdns.list"}
+  Hijacking: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/httpdns.mrs"}
 
-  Spotify: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/spotify.list"}
+  Spotify: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/spotify.mrs"}
 
-  Telegram: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/telegram.list"}
+  Telegram: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/telegram.mrs"}
 
   Samsung: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Samsung/Samsung.list"}
 
-  Netflix: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/netflix.list"}
+  Netflix: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/netflix.mrs"}
 
   Whatsapp: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Whatsapp/Whatsapp.list"}
 
   Instagram: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Instagram/Instagram.list"}
     
-  PayPal: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/paypal.list"}
+  PayPal: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/paypal.mrs"}
     
-  GoogleFCM: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/googlefcm.list"}
+  GoogleFCM: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/googlefcm.mrs"}
 
-  Microsoft: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/microsoft.list"}
+  Microsoft: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/microsoft.mrs"}
  
-  YouTube: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/youtube.list"}
+  YouTube: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/youtube.mrs"}
 
   Twitter: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Twitter/Twitter.list"}
 
   WeChat: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/WeChat/WeChat.list"}
     
-  Douyin: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/douyin.list"}
+  Douyin: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/douyin.mrs"}
 
-  TikTok: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/tiktok.list"}
+  TikTok: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/tiktok.mrs"}
 
-  Google: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/google.list"}
+  Google: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/google.mrs"}
 
   Facebook: {<<: *domain_text, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Facebook/Facebook.list"}
 
@@ -318,11 +318,11 @@ rule-providers:
 
   CN: {<<: *domain, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/cn.mrs"}
 
-  Global: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/proxy.list"}
+  Global: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/proxy.mrs"}
 
-  Game_CN: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/games-cn.list"}
+  Game_CN: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/games-cn.mrs"}
 
-  Game: {<<: *domain_text, url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/games.list"}
+  Game: {<<: *domain_text, url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/games.mrs"}
 
   Adblock4limbo:
     type: http
