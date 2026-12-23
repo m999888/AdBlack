@@ -385,7 +385,7 @@ proxy-groups:
   - {name: 👽 AI其它节点, type: url-test, include-all: true, filter: "(TW|US|DE)", url: "https://www.gstatic.com/generate_204", interval: 1800, tolerance: 10} 
   - {name: 🎬 YouTube服务, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/youtube.png", proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 🟢 Google服务, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/google.png", proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
-  - {name: 🌐 Microsoft服务, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/microsoft.png", proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇨🇳 DIRECT]}
+  - {name: 🌐 Microsoft服务, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/microsoft.png", proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, DIRECT]}
   - {name: 🍏 Apple服务, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/apple.png", type: select, proxies: [DIRECT, ✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 📘 Instagram, type: select, proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 📘 Whatsapp, type: select, proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
