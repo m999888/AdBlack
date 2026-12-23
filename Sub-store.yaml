@@ -242,8 +242,10 @@ rule-anchor:
 
   # 规则集
   ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
+  ip_text: &ip_text {type: http, interval: 86400, behavior: ipcidr, format: text}
   domain: &domain {type: http, interval: 86400, behavior: domain, format: mrs}
   domain_text: &domain_text {type: http, interval: 86400, behavior: domain, format: text}
+  classical_text: &classical_text {type: http, interval: 86400, behavior: classical, format: text}
 
 #proxy-providers:
 #  HH: {<<: *P, url: "https://gh-proxy.org/https://gist.githubusercontent.com/m999888/0e4b336029a60e4a5acb907c14568676/raw/Jc"}
