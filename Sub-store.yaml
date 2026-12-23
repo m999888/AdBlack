@@ -223,7 +223,6 @@ rules:
   - RULE-SET,Google,🟢 Google服务
   - RULE-SET,cn!_domain,🌍 全球服务
   - RULE-SET,Global,🌍 全球服务
-  - RULE-SET,CN_IPs,DIRECT
   - RULE-SET,CN,DIRECT
   - GEOIP,CN,DIRECT,no-resolve
   - MATCH,🐟 漏网之鱼
@@ -312,30 +311,29 @@ rule-providers:
     url: https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/rejectAd.list.yaml
     path: ./rules/rejectAd.yaml
     interval: 86400
-  appleflow-siri-direct:
-    type: http
-    behavior: classical
-    interval: 86400
-    url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Siri-Direct.yaml
-    path: ./ruleset/appleflow-siri-direct.yaml
-  appleflow-pcc:
-    type: http
-    behavior: classical
-    interval: 86400
-    url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-PCC.yaml
-    path: ./ruleset/appleflow-pcc.yaml
-  appleflow-ai-ext:
-    type: http
-    behavior: classical
-    interval: 86400
-    url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-AI-Ext.yaml
-    path: ./ruleset/appleflow-ai-ext.yaml
-  Apple-APNs-Direct:
-    type: http
-    behavior: classical
-    interval: 86400
-    url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-APNs-Direct.yaml
-    path: ./ruleset/Apple-APNs-Direct.yaml
+  #appleflow-siri-direct:
+    #type: http
+    #behavior: classical
+    #interval: 86400
+    #url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Siri-Direct.yaml
+    #path: ./ruleset/appleflow-siri-direct.yaml
+  #appleflow-pcc:
+    #type: http
+    #behavior: classical
+    #interval: 86400
+    #url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-PCC.yaml
+    #path: ./ruleset/appleflow-pcc.yaml
+  #appleflow-ai-ext:
+    #type: http
+    #behavior: classical
+    #interval: 86400
+    #url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-AI-Ext.yaml
+    #path: ./ruleset/appleflow-ai-ext.yaml
+  #Apple-APNs-Direct:
+    #behavior: classical
+    #interval: 86400
+    #url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-APNs-Direct.yaml
+    #path: ./ruleset/Apple-APNs-Direct.yaml
 # ---------------------------------------------------------
 # 策略组
 # ---------------------------------------------------------
