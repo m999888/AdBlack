@@ -238,7 +238,7 @@ rules:
 # ---------------------------------------------------------
 # 1. 锚点定义（必须放在 rule-providers 之前）
 rule-anchor:
-  P: &P {type: http, interval: 0, health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 300}, exclude-filter: "官|网站|地址|过期|到期|剩余|流量|重置|联系|客服|群|订阅|续费|测试|专线|公告|提示|GB|Expire Date|Traffic|ExpireDate", proxy: 🇨🇳 直连}
+  P: &P {type: http, interval: 0, health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 300}, exclude-filter: "官|网站|地址|过期|到期|剩余|流量|重置|联系|客服|群|订阅|续费|测试|专线|公告|提示|GB|Expire Date|Traffic|ExpireDate", proxy: DIRECT}
 
   # 规则集
   ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
@@ -248,8 +248,8 @@ rule-anchor:
 proxy-providers:
   HH: {<<: *P, url: "https://gh-proxy.org/https://gist.githubusercontent.com/m999888/0e4b336029a60e4a5acb907c14568676/raw/Jc"}
 
-proxies:
-  - {name: 🇨🇳 直连, type: direct, udp: true}
+#proxies:
+  #- {name: 🇨🇳 直连, type: direct, udp: true}
 # ---------------------------------------------------------
 rule-providers:
   Meta-AI: {<<: *domain_text, url: "https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/meta-AI.list"}
@@ -398,7 +398,7 @@ proxy-groups:
   - {name: 🎮 Game, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/steam.png", proxies: [🚀 手动切换, 🎮 游戏节点, DIRECT]}
   - {name: 🎮 游戏节点, type: select, include-all: true, filter: "(IPLC|IEPL|专线|HK|TW|JP|SG)"}
   - {name: 🎬 TikTok, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/douyin.png", proxies: [🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
-  - {name: 📱 三星服务, type: select, proxies: [🇨🇳 DIRECT, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
+  - {name: 📱 三星服务, type: select, proxies: [DIRECT, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 🎬 Netflix视频, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/netflix.png", type: select, proxies: [🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇨🇳 台湾节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇰🇷 韩国节点, 💿 奈飞节点, 🚀 手动切换]}
   - {name: 📢 谷歌FCM, type: select, proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, DIRECT]}
   - {name: 📱 GoogleVoice, type: select, proxies: [🇺🇲 美国节点, ✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点, 🚀 手动切换]}
