@@ -12,7 +12,7 @@ payload:
   # ==========================================
   # STUN / WebRTC 泄露探测拦截
   # ==========================================
-  - DST-PORT,3478
-  - DST-PORT,19302
-  - DOMAIN-KEYWORD,stun
-  - DOMAIN-KEYWORD,webrtc
+  #- DST-PORT,3478
+  #- DST-PORT,19302
+  #- DOMAIN-KEYWORD,stun
+  #- DOMAIN-KEYWORD,webrtc
