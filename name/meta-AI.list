@@ -6,3 +6,10 @@ DOMAIN-SUFFIX,llama.com
 DOMAIN,imagine.meta.com
 DOMAIN,ai.meta.com
 DOMAIN,graph.facebook.com
+# ==========================================
+# STUN / WebRTC 泄露探测拦截
+# ==========================================
+DEST-PORT,3478
+DEST-PORT,19302
+DOMAIN-KEYWORD,stun
+DOMAIN-KEYWORD,webrtc
