@@ -1,3 +1,4 @@
+# NAME: Samsung
 DOMAIN,smax.samsungapps.com
 DOMAIN,img.samsungapps.com
 DOMAIN,cflare-dn.gw.samsungapps.com
@@ -10,5 +11,18 @@ DOMAIN,gtg.samsungapps.com
 DOMAIN,ureca.samsungapps.com
 DOMAIN,ureca-public.ureca-lab.com
 DOMAIN,ureca-evo.ureca-lab.com
-DOMAIN,mobile-data.onetrust.io 
+DOMAIN,mobile-data.onetrust.io
 DOMAIN,firebaseinstallations.googleapis.com
+DOMAIN-SUFFIX,anrdoezrs.net
+DOMAIN-SUFFIX,galaxyappstore.com
+DOMAIN-SUFFIX,galaxymobile.jp
+DOMAIN-SUFFIX,game-platform.net
+DOMAIN-SUFFIX,knoxemm.com
+DOMAIN-SUFFIX,samsung.com
+DOMAIN-SUFFIX,samsungapps.com
+DOMAIN-SUFFIX,samsungcloud.com
+DOMAIN-SUFFIX,samsungdm.com
+DOMAIN-SUFFIX,samsungeshop.com.cn
+DOMAIN-SUFFIX,samsunggalaxyfriends.com
+DOMAIN-SUFFIX,samsungknox.com
+DOMAIN-SUFFIX,samsungqbe.com
