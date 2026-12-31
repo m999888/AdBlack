@@ -81,29 +81,25 @@ dns:
   # 1. 启动引导/基础 DNS（必须为 IP，可为加密 DNS）
   default-nameserver:
     - https://223.5.5.5/dns-query
-    - https://1.12.12.12/dns-query
+    - https://223.6.6.6/dns-query
   # 2. 默认上游 DNS（走代理加密 DoH，防泄漏）
   nameserver:
     - https://223.5.5.5/dns-query
-    - https://1.12.12.12/dns-query
-    - https://1.1.1.1/dns-query#✈️ 节点选择&disable-qtype-65=true
-    - https://9.9.9.9/dns-query#✈️ 节点选择&disable-qtype-65=true
+    - https://223.6.6.6/dns-query
+    - https://cloudflare-dns.com/dns-query#✈️ 节点选择&disable-qtype-65=true
   # 3. 国内域名分流策略（仅国内/直连相关域名走国内加密 DoH）
   nameserver-policy:
     "geosite:cn":
       - https://223.5.5.5/dns-query
-      - https://1.12.12.12/dns-query
-    "rule-set:appleflow-siri-direct,fakeipfilter_cn,steamcn_domain,private_domain,applecn_domain,WeChat,Douyin,Game_CN,cn_domain,CN":
+      - https://223.6.6.6/dns-query
+    "rule-set:Apple_Direct,appleflow-siri-direct,fakeipfilter_cn,fakeipfilter_!cn,steamcn_domain,private_domain,applecn_domain,WeChat,Douyin,Game_CN,cn_domain,CN":
       - https://223.5.5.5/dns-query
-      - https://1.12.12.12/dns-query
-    "+.googleapis.cn,+.xn--ngstr-lra8j.com,rule-set:fakeipfilter_!cn,Global":
-     - https://1.1.1.1/dns-query#✈️ 节点选择&disable-qtype-65=true
+      - https://223.6.6.6/dns-query
+    "+.googleapis.cn,+.xn--ngstr-lra8j.com,rule-set:Global":
+     - https://cloudflare-dns.com/dns-query#✈️ 节点选择&disable-qtype-65=true
   # 4. 代理节点域名专用 DNS
   proxy-server-nameserver:
     - https://223.5.5.5/dns-query
-    - https://1.12.12.12/dns-query
-    #- tls://1.1.1.1
-    #- tls://9.9.9.9
   # 5. Fake-IP 黑名单过滤（命中的域名跳过 Fake-IP，直接走真实 DNS 解析）
   #fallback:
     #- https://1.1.1.1/dns-query
@@ -203,6 +199,7 @@ rules:
   - RULE-SET,adrules,🛡️ 隐私防护
   - RULE-SET,Hijacking,🛡️ 隐私防护
   - RULE-SET,Apple_Proxy,🍏 Apple服务
+  - RULE-SET,applecn_domain,DIRECT
   - RULE-SET,Apple_Direct,DIRECT
   - RULE-SET,Game_CN,DIRECT
   - RULE-SET,steamcn_domain,DIRECT
@@ -237,7 +234,7 @@ rules:
 # ---------------------------------------------------------
 # 1. 锚点定义（必须放在 rule-providers 之前）
 rule-anchor:
-  P: &P {type: http, interval: 0, health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 300}, exclude-filter: "官|网站|地址|过期|到期|剩余|流量|重置|联系|客服|群|订阅|续费|测试|专线|公告|提示|GB|Expire Date|Traffic|ExpireDate", proxy: DIRECT}
+  P: &P {type: http, interval: 0, health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 86400}, exclude-filter: "官|网站|地址|过期|到期|剩余|流量|重置|联系|客服|群|订阅|续费|测试|专线|公告|提示|GB|Expire Date|Traffic|ExpireDate", proxy: DIRECT}
 
   # 规则集
   ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
@@ -253,7 +250,8 @@ proxy-providers:
   #- {name: 🇨🇳 直连, type: direct, udp: true}
 # ---------------------------------------------------------
 rule-providers:
-  Meta-AI: {<<: *domain_text, url: "https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/meta-AI.list"}
+  #webRTC: {<<: *classical_text, url: "https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/webRTC_clash.list"}
+  Meta-AI: {<<: *classical_text, url: "https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/meta-AI_clash.list"}
   
   AI_Services: {<<: *classical_text , url: "https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ai.list"}
   
@@ -283,7 +281,7 @@ rule-providers:
   
   Apple_Proxy: {<<: *classical_text , url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TestFlight/TestFlight.list"}
 
-  Apple_Direct: {<<: *classical_text , url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/apple.list"}
+  Apple_Direct: {<<: *classical_text , url: "https://v4.gh-proxy.org/https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/apple.list"}
 
   Hijacking: {<<: *classical_text , url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/httpdns.list"}
 
@@ -291,7 +289,7 @@ rule-providers:
 
   Telegram: {<<: *classical_text , url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/telegram.list"}
 
-  Samsung: {<<: *classical_text , url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Samsung/Samsung.list"}
+  Samsung: {<<: *classical_text , url: "https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/samsungapps.list"}
 
   Netflix: {<<: *classical_text , url: "https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/meta/netflix.list"}
 
@@ -341,13 +339,8 @@ rule-providers:
     url: https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/apple_update.yaml
     path: ./rules/IOS_OTA-PKI.yaml
     interval: 86400
-  rejectAd:
-    type: http
-    behavior: classical
-    url: https://raw.githubusercontent.com/m999888/AdBlack/refs/heads/main/name/rejectAd.list.yaml
-    path: ./rules/rejectAd.yaml
-    interval: 86400
-
+  rejectAd: {<<: *classical_text , url: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/rejectAd.list"}
+  
   appleflow-siri-direct:
     type: http
     behavior: classical
@@ -388,10 +381,10 @@ proxy-groups:
   - {name: 🟢 Google服务, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/google.png", proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 🌐 Microsoft服务, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/microsoft.png", proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, DIRECT]}
   - {name: 🍏 Apple服务, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/apple.png", type: select, proxies: [DIRECT, ✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
-  - {name: 📘 Instagram, type: select, proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
+  - {name: 📘 Instagram, type: select, proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点, 👽 AI节点]}
   - {name: 📘 Whatsapp, type: select, proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 🌐 X, type: select, proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
-  - {name: 🌐 Facebook, type: select, proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
+  - {name: 🌐 Facebook, type: select, proxies: [✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点, 👽 AI节点]}
   - {name: 📘 PayPal, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/wallet.png", proxies: [DIRECT, ✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🇰🇷 韩国节点]}
   - {name: 💰 加密货币, type: select, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/wallet.png", proxies: [DIRECT, ✈️ 节点选择, 🇭🇰 香港节点, 🇸🇬 新加坡节点, 🇯🇵 日本节点, 🇺🇲 美国节点, 🇨🇳 台湾节点, 🚀 手动切换]}
   - {name: 🐟 漏网之鱼, type: select, proxies: [✈️ 节点选择]}
