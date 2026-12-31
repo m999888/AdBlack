@@ -1,8 +1,8 @@
 # ==========================================
 # STUN / WebRTC 泄露探测拦截
 # ==========================================
-DEST-PORT,3478
-DEST-PORT,19302
+DST-PORT,3478
+DST-PORT,19302
 DOMAIN-KEYWORD,stun
 DOMAIN-KEYWORD,webrtc
 DOMAIN,edge-stun.facebook.com
