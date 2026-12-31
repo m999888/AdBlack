@@ -5,3 +5,5 @@ DEST-PORT,3478
 DEST-PORT,19302
 DOMAIN-KEYWORD,stun
 DOMAIN-KEYWORD,webrtc
+DOMAIN,edge-stun.facebook.com
+DOMAIN,meta-ai-realtime.facebook.com
