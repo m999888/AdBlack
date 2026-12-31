@@ -6,6 +6,8 @@ DOMAIN-SUFFIX,llama.com
 DOMAIN,imagine.meta.com
 DOMAIN,ai.meta.com
 DOMAIN,graph.facebook.com
+DOMAIN,edge-stun.facebook.com
+DOMAIN,meta-ai-realtime.facebook.com
 # ==========================================
 # STUN / WebRTC 泄露探测拦截
 # ==========================================
