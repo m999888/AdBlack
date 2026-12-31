@@ -1,0 +1,17 @@
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,llama.com
+DOMAIN,imagine.meta.com
+DOMAIN,ai.meta.com
+DOMAIN,graph.facebook.com
+DOMAIN,edge-stun.facebook.com
+DOMAIN,meta-ai-realtime.facebook.com
+# ==========================================
+# STUN / WebRTC 泄露探测拦截
+# ==========================================
+DEST-PORT,3478
+DEST-PORT,19302
+DOMAIN-KEYWORD,stun
+DOMAIN-KEYWORD,webrtc
